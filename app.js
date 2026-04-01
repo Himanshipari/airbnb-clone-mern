@@ -22,6 +22,7 @@ const userRouter=require("./routes/user.js");
 
 
 const dbUrl =process.env.ATLASDB_URL;
+console.log("DB URL:", dbUrl);
 
 main()
 .then(()=>{
@@ -111,6 +112,12 @@ app.use((err,req,res,next)=>{//ab isko test krna ke liye hm page not found err k
 });  
 
 
-app.listen(8080, ()=>{
-   console.log("server is listening to port 8080");
-}); 
+// app.listen(8080, ()=>{
+//    console.log("server is listening to port 8080");
+// }); 
+
+const PORT = process.env.PORT || 8080;
+
+app.listen(PORT, ()=>{
+   console.log(`server is listening on port ${PORT}`);
+});
